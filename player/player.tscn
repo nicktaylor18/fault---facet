@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://k47bljm5fi11"]
+
+[ext_resource type="Script" uid="uid://cyi4pieuoj0im" path="res://player/player.gd" id="1_g1dw6"]
+[ext_resource type="Texture2D" uid="uid://tegt5n67whg6" path="res://assets/player/Player.png" id="2_yw30f"]
+[ext_resource type="Texture2D" uid="uid://gd22geaf1lk4" path="res://assets/player/AimIndicator.png" id="3_qjkh3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dsyr7"]
+radius = 15.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1739253197]
+collision_layer = 2
+script = ExtResource("1_g1dw6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=141436246]
+texture = ExtResource("2_yw30f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=685551302]
+shape = SubResource("CircleShape2D_dsyr7")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1780129430]
+
+[node name="AimPivot" type="Node2D" parent="." unique_id=523550298]
+unique_name_in_owner = true
+
+[node name="AimIndicator" type="Sprite2D" parent="AimPivot" unique_id=1347136907]
+position = Vector2(24, 0)
+texture = ExtResource("3_qjkh3")
+
+[node name="AttackOrigin" type="Marker2D" parent="AimPivot" unique_id=633842075]
+position = Vector2(24, 0)
