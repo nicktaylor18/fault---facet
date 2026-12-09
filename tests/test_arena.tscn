@@ -2,6 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://k47bljm5fi11" path="res://player/player.tscn" id="1_7hd88"]
 
+[sub_resource type="GDScript" id="GDScript_7hd88"]
+script/source = "extends Node2D
+
+
+func _ready() -> void:
+
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dsyr7"]
 size = Vector2(40, 648)
 
@@ -12,6 +20,7 @@ size = Vector2(1072, 40)
 size = Vector2(40, 40)
 
 [node name="TestArena" type="Node2D" unique_id=1227284005]
+script = SubResource("GDScript_7hd88")
 
 [node name="Player" parent="." unique_id=1739253197 instance=ExtResource("1_7hd88")]
 position = Vector2(144, 144)

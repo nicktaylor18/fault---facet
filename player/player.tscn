@@ -9,6 +9,7 @@ radius = 15.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1739253197]
 collision_layer = 2
+motion_mode = 1
 script = ExtResource("1_g1dw6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=141436246]
