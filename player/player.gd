@@ -7,6 +7,7 @@ extends CharacterBody2D
 
 @onready var aim_pivot: Node2D = %AimPivot
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var melee_weapon: MeleeWeapon = %MeleeWeapon
 
 func _ready() -> void:
 	health_component.initialize(
@@ -18,6 +19,7 @@ func _physics_process(delta: float) -> void:
 	update_movement(delta)
 	move_and_slide()
 	update_aim()
+	handle_attack_input()
 
 
 func update_movement(delta: float) -> void:
@@ -52,3 +54,8 @@ func _on_died() -> void:
 
 func _on_health_changed(current_health: int, max_health: int) -> void:
 	print("Health: ", current_health, " / ", max_health)
+
+
+func handle_attack_input() -> void:
+	if Input.is_action_just_pressed("attack_melee"):
+		melee_weapon.try_attack()
