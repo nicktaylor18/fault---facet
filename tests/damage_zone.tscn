@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d13qbwn68824j"]
+
+[ext_resource type="Script" uid="uid://dekee1m5lt1h6" path="res://components/hitbox_component.gd" id="1_6cu2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dsyr7"]
+size = Vector2(50, 30)
+
+[node name="DamageZone" type="Area2D" unique_id=818340222]
+collision_layer = 32
+collision_mask = 256
+monitorable = false
+script = ExtResource("1_6cu2h")
+metadata/_custom_type_script = "uid://dekee1m5lt1h6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1121396589]
+shape = SubResource("RectangleShape2D_dsyr7")
+debug_color = Color(0.86104685, 0.0006672847, 0.87445873, 0.41960785)
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=799367232]
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-24, -16, 24, -16, 24, 16, -24, 16)

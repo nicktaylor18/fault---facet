@@ -6,7 +6,13 @@ extends CharacterBody2D
 @export var deceleration: float = 2400
 
 @onready var aim_pivot: Node2D = %AimPivot
+@onready var health_component: HealthComponent = $HealthComponent
 
+func _ready() -> void:
+	health_component.initialize(
+		RunState.max_health,
+		RunState.defense
+	)
 
 func _physics_process(delta: float) -> void:
 	update_movement(delta)
@@ -32,3 +38,17 @@ func update_aim() -> void:
 	var angle_of_direction: float = direction.angle()
 	
 	aim_pivot.global_rotation = angle_of_direction
+
+
+func _on_damage_taken(damage: int) -> void:
+	if RunState.run_active:
+		RunState.total_damage_taken += damage
+		print("Total run damage: ", RunState.total_damage_taken)
+
+
+func _on_died() -> void:
+	print("You died")
+
+
+func _on_health_changed(current_health: int, max_health: int) -> void:
+	print("Health: ", current_health, " / ", max_health)

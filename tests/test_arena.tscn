@@ -1,14 +1,9 @@
 [gd_scene format=3 uid="uid://23kh6x2go0cn"]
 
 [ext_resource type="PackedScene" uid="uid://k47bljm5fi11" path="res://player/player.tscn" id="1_7hd88"]
-
-[sub_resource type="GDScript" id="GDScript_7hd88"]
-script/source = "extends Node2D
-
-
-func _ready() -> void:
-
-"
+[ext_resource type="Script" uid="uid://b3fci8xifvyxu" path="res://tests/test_arena.gd" id="1_bwg7o"]
+[ext_resource type="PackedScene" uid="uid://cinaj8qau4wap" path="res://tests/training_dummy.tscn" id="2_xu0jr"]
+[ext_resource type="PackedScene" uid="uid://d13qbwn68824j" path="res://tests/damage_zone.tscn" id="3_clqdv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dsyr7"]
 size = Vector2(40, 648)
@@ -20,11 +15,10 @@ size = Vector2(1072, 40)
 size = Vector2(40, 40)
 
 [node name="TestArena" type="Node2D" unique_id=1227284005]
-script = SubResource("GDScript_7hd88")
+script = ExtResource("1_bwg7o")
 
 [node name="Player" parent="." unique_id=1739253197 instance=ExtResource("1_7hd88")]
 position = Vector2(144, 144)
-motion_mode = 1
 
 [node name="World" type="Node2D" parent="." unique_id=896742808]
 
@@ -180,3 +174,9 @@ shape = SubResource("RectangleShape2D_tj3jp")
 offset_right = 40.0
 offset_bottom = 40.0
 color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+
+[node name="TrainingDummy" parent="." unique_id=61544132 instance=ExtResource("2_xu0jr")]
+position = Vector2(320, 312)
+
+[node name="DamageZone" parent="." unique_id=818340222 instance=ExtResource("3_clqdv")]
+position = Vector2(152, 320)
