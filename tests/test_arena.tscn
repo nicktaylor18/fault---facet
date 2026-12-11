@@ -178,5 +178,11 @@ color = Color(0.70796657, 0.7079665, 0.7079665, 1)
 [node name="TrainingDummy" parent="." unique_id=61544132 instance=ExtResource("2_xu0jr")]
 position = Vector2(320, 312)
 
+[node name="TrainingDummy2" parent="." unique_id=1342180453 instance=ExtResource("2_xu0jr")]
+position = Vector2(504, 188)
+
+[node name="TrainingDummy3" parent="." unique_id=677706090 instance=ExtResource("2_xu0jr")]
+position = Vector2(480, 168)
+
 [node name="DamageZone" parent="." unique_id=818340222 instance=ExtResource("3_clqdv")]
 position = Vector2(152, 320)

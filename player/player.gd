@@ -34,6 +34,8 @@ func update_movement(delta: float) -> void:
 
 
 func update_aim() -> void:
+	if melee_weapon.is_aim_locked() == true:
+		return
 	var mouse_position: Vector2 = get_global_mouse_position()
 	var pivot_position: Vector2 = aim_pivot.global_position
 	var direction: Vector2 = (mouse_position - pivot_position)
@@ -58,4 +60,4 @@ func _on_health_changed(current_health: int, max_health: int) -> void:
 
 func handle_attack_input() -> void:
 	if Input.is_action_just_pressed("attack_melee"):
-		melee_weapon.try_attack()
+		melee_weapon.try_attack(RunState.melee_damage)

@@ -2,6 +2,7 @@ class_name MeleeWeapon
 extends Node2D
 
 @onready var attack_visual: Polygon2D = %AttackVisual
+@onready var hitbox_component: HitboxComponent = %HitboxComponent
 
 enum AttackState {IDLE,WINDUP,ACTIVE,RECOVERY}
 
@@ -18,9 +19,11 @@ func _ready() -> void:
 	change_state(AttackState.IDLE)
 
 
-func try_attack() -> void:
+func try_attack(damage: int) -> void:
 	if attack_state != AttackState.IDLE:
 		return
+	
+	hitbox_component.damage = damage
 	
 	change_state(AttackState.WINDUP)
 
@@ -32,17 +35,21 @@ func change_state(new_state: AttackState) -> void:
 		AttackState.IDLE:
 			state_timer = 0.0
 			attack_visual.hide()
+			hitbox_component.end_attack()
+			
 		AttackState.WINDUP:
 			state_timer = windup_duration
 			attack_visual.hide()
+			
 		AttackState.ACTIVE:
 			state_timer = active_duration
 			attack_visual.show()
+			hitbox_component.begin_attack()
+			
 		AttackState.RECOVERY:
 			state_timer = recovery_duration
 			attack_visual.hide()
-
-	print(AttackState.keys()[attack_state])
+			hitbox_component.end_attack()
 	
 	
 func update_attack(delta: float) -> void:
@@ -63,3 +70,7 @@ func update_attack(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	update_attack(delta)
+
+
+func is_aim_locked() -> bool:
+	return attack_state == AttackState.WINDUP or attack_state == AttackState.ACTIVE

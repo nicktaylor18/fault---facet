@@ -1,15 +1,25 @@
 [gd_scene format=3 uid="uid://cinaj8qau4wap"]
 
 [ext_resource type="Texture2D" uid="uid://4mel2qifbp2x" path="res://assets/player/Enemy.png" id="1_7knb0"]
+[ext_resource type="Script" uid="uid://0v8w5d02s7wc" path="res://tests/training_dummy.gd" id="1_npnfd"]
 [ext_resource type="Script" uid="uid://dl448horawjcg" path="res://components/health_component.gd" id="2_a3bbp"]
 [ext_resource type="Script" uid="uid://eriepqpjv3y8" path="res://components/hurt_box.gd" id="3_yb3ki"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_tj3jp"]
+radius = 15.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_dsyr7"]
 
-[node name="TrainingDummy" type="Node2D" unique_id=61544132]
+[node name="TrainingDummy" type="CharacterBody2D" unique_id=903422661]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_npnfd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=851794521]
 texture = ExtResource("1_7knb0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=791634175]
+shape = SubResource("CircleShape2D_tj3jp")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=370658306]
 script = ExtResource("2_a3bbp")
@@ -27,3 +37,5 @@ metadata/_custom_type_script = "uid://eriepqpjv3y8"
 [node name="HurtBoxComponent" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=589317933]
 shape = SubResource("CircleShape2D_dsyr7")
 debug_color = Color(0.9561221, 0.14115217, 0.40211955, 0.41960785)
+
+[connection signal="knockback_requested" from="HurtBoxComponent" to="." method="apply_knockback"]

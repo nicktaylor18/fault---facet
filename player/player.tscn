@@ -38,6 +38,8 @@ position = Vector2(24, 0)
 
 [node name="MeleeWeapon" parent="AimPivot" unique_id=1696860535 instance=ExtResource("4_g6k8r")]
 unique_name_in_owner = true
+windup_duration = 0.02
+recovery_duration = 0.18
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1455138866]
 unique_name_in_owner = true
