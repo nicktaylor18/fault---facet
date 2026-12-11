@@ -2,7 +2,7 @@ class_name HitboxComponent
 extends Area2D
 
 @export var damage: int = 10
-@export var always_active: bool = true
+@export var always_active: bool = false
 @export var knockback_strength: float = 0.0
 
 var attack_active: bool = false

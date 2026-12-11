@@ -9,6 +9,7 @@
 radius = 15.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dsyr7"]
+radius = 20.0
 
 [node name="TrainingDummy" type="CharacterBody2D" unique_id=903422661]
 collision_layer = 4

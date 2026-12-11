@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://dpe26psauw5oo"]
 
 [ext_resource type="Script" uid="uid://cdqv0qvi6ntkp" path="res://combat/projectiles/crossbow_bolt.gd" id="1_5d527"]
+[ext_resource type="Script" uid="uid://dekee1m5lt1h6" path="res://components/hitbox_component.gd" id="2_hkflb"]
 
 [node name="CrossbowBolt" type="Node2D" unique_id=283330255]
 script = ExtResource("1_5d527")
 max_lifetime = 1.0
+collision_mask = 513
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=920564713]
 polygon = PackedVector2Array(0, 0, -7, -3, -7, -1, -20, -1, -20, 1, -7, 1, -7, 3)
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=561727485]
+unique_name_in_owner = true
+script = ExtResource("2_hkflb")
+knockback_strength = 100.0
+metadata/_custom_type_script = "uid://dekee1m5lt1h6"

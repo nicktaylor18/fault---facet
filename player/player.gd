@@ -6,11 +6,15 @@ const CROSSBOW_BOLT: PackedScene = preload("res://combat/projectiles/crossbow_bo
 @export var move_speed: float = 180
 @export var acceleration: float = 1800
 @export var deceleration: float = 2400
+@export var ranged_cooldown: float = 0.65
 
 @onready var aim_pivot: Node2D = %AimPivot
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var melee_weapon: MeleeWeapon = %MeleeWeapon
 @onready var attack_origin: Marker2D = %AttackOrigin
+
+var ranged_cooldown_remaining: float = 0.0
+
 
 func _ready() -> void:
 	health_component.initialize(
@@ -19,6 +23,8 @@ func _ready() -> void:
 	)
 
 func _physics_process(delta: float) -> void:
+	ranged_cooldown_remaining = clampf(ranged_cooldown_remaining - delta, 0, ranged_cooldown_remaining)
+	
 	update_movement(delta)
 	move_and_slide()
 	update_aim()
@@ -68,8 +74,11 @@ func handle_attack_input() -> void:
 		fire_crossbow()
 
 func fire_crossbow() -> void:
+	if ranged_cooldown_remaining > 0:
+		return
 	var bolt: CrossbowBolt = CROSSBOW_BOLT.instantiate() as CrossbowBolt
 	get_tree().current_scene.add_child(bolt)
 	bolt.global_position = attack_origin.global_position
 	var firing_direction: Vector2 = Vector2.RIGHT.rotated(attack_origin.global_rotation)
-	bolt.launch(firing_direction)
+	bolt.launch(firing_direction,RunState.ranged_damage)
+	ranged_cooldown_remaining = ranged_cooldown
