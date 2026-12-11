@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dqnkybfb3v80q"]
+
+[ext_resource type="PackedScene" uid="uid://hw7wkdid1ogc" path="res://enemies/base_enemy.tscn" id="1_oab8m"]
+[ext_resource type="Texture2D" uid="uid://b0fihin3ahsy7" path="res://assets/enemies/chaser.png" id="2_hg6g5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wx71j"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yamds"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iyfww"]
+radius = 32.0
+
+[node name="BaseEnemy" unique_id=903422661 instance=ExtResource("1_oab8m")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=851794521]
+texture = ExtResource("2_hg6g5")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=791634175]
+shape = SubResource("CircleShape2D_wx71j")
+
+[node name="CollisionShape2D" parent="HurtBoxComponent" parent_id_path=PackedInt32Array(511243870) index="0" unique_id=589317933]
+shape = SubResource("CircleShape2D_yamds")
+
+[node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(1294122085) index="0" unique_id=615345269]
+shape = SubResource("CircleShape2D_iyfww")

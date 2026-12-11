@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hw7wkdid1ogc"]
 
 [ext_resource type="Script" uid="uid://dapk0n58nxl40" path="res://enemies/base_enemy.gd" id="1_35jd6"]
-[ext_resource type="Texture2D" uid="uid://4mel2qifbp2x" path="res://assets/player/Enemy.png" id="2_hluu0"]
+[ext_resource type="Texture2D" uid="uid://4mel2qifbp2x" path="res://assets/enemies/Enemy.png" id="2_hluu0"]
 [ext_resource type="Script" uid="uid://dl448horawjcg" path="res://components/health_component.gd" id="3_ii88y"]
 [ext_resource type="Script" uid="uid://eriepqpjv3y8" path="res://components/hurt_box.gd" id="4_tysj1"]
 [ext_resource type="Script" uid="uid://dekee1m5lt1h6" path="res://components/hitbox_component.gd" id="5_jtyv1"]
@@ -13,6 +13,7 @@ radius = 15.0
 radius = 20.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t7dp6"]
+radius = 32.0
 
 [node name="BaseEnemy" type="CharacterBody2D" unique_id=903422661]
 collision_layer = 4
@@ -56,6 +57,7 @@ metadata/_custom_type_script = "uid://dekee1m5lt1h6"
 shape = SubResource("CircleShape2D_t7dp6")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=340506806]
+path_desired_distance = 4.0
 avoidance_enabled = true
 radius = 18.0
 neighbor_distance = 100.0

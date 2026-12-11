@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cbcn3qv73ai3w"]
+
+[ext_resource type="PackedScene" uid="uid://hw7wkdid1ogc" path="res://enemies/base_enemy.tscn" id="1_rneco"]
+[ext_resource type="Texture2D" uid="uid://crct2ty7c7qqj" path="res://assets/enemies/brute.png" id="2_gb786"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gb786"]
+radius = 23.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wx71j"]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yamds"]
+radius = 40.0
+
+[node name="BaseEnemy" unique_id=903422661 instance=ExtResource("1_rneco")]
+max_health = 60
+defense = 2
+damage = 15
+move_speed = 55.0
+knockback_deceleration = 1600.0
+attack_range = 48.0
+windup_duration = 0.6
+recovery_duration = 1.4
+
+[node name="Sprite2D" parent="." index="0" unique_id=851794521]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_gb786")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=791634175]
+shape = SubResource("CircleShape2D_gb786")
+
+[node name="CollisionShape2D" parent="HurtBoxComponent" parent_id_path=PackedInt32Array(511243870) index="0" unique_id=589317933]
+shape = SubResource("CircleShape2D_wx71j")
+
+[node name="CollisionShape2D" parent="HitboxComponent" parent_id_path=PackedInt32Array(1294122085) index="0" unique_id=615345269]
+shape = SubResource("CircleShape2D_yamds")
+
+[node name="NavigationAgent2D" parent="." index="5" unique_id=340506806]
+radius = 26.0

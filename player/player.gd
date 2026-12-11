@@ -68,9 +68,9 @@ func _on_health_changed(current_health: int, max_health: int) -> void:
 
 
 func handle_attack_input() -> void:
-	if Input.is_action_just_pressed("attack_melee"):
+	if Input.is_action_pressed("attack_melee"):
 		melee_weapon.try_attack(RunState.melee_damage)
-	if Input.is_action_just_pressed("attack_ranged"):
+	if Input.is_action_pressed("attack_ranged"):
 		fire_crossbow()
 
 func fire_crossbow() -> void:
