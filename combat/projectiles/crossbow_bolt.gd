@@ -18,10 +18,12 @@ func _physics_process(delta: float) -> void:
 	
 	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(start_position,end_position,collision_mask)
 	query.collide_with_areas = true
+	query.hit_from_inside = true
 	var result:= get_world_2d().direct_space_state.intersect_ray(query)
 	
 	if not result.is_empty():
 		end_position = result["position"]
+		global_position = end_position
 		print(result["position"])
 		var collider = result["collider"]
 		if collider is HurtBoxComponent:

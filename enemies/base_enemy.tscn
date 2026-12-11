@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://hw7wkdid1ogc"]
+
+[ext_resource type="Script" uid="uid://dapk0n58nxl40" path="res://enemies/base_enemy.gd" id="1_35jd6"]
+[ext_resource type="Texture2D" uid="uid://4mel2qifbp2x" path="res://assets/player/Enemy.png" id="2_hluu0"]
+[ext_resource type="Script" uid="uid://dl448horawjcg" path="res://components/health_component.gd" id="3_ii88y"]
+[ext_resource type="Script" uid="uid://eriepqpjv3y8" path="res://components/hurt_box.gd" id="4_tysj1"]
+[ext_resource type="Script" uid="uid://dekee1m5lt1h6" path="res://components/hitbox_component.gd" id="5_jtyv1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tj3jp"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dsyr7"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t7dp6"]
+
+[node name="BaseEnemy" type="CharacterBody2D" unique_id=903422661]
+collision_layer = 4
+collision_mask = 15
+motion_mode = 1
+script = ExtResource("1_35jd6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=851794521]
+texture = ExtResource("2_hluu0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=791634175]
+shape = SubResource("CircleShape2D_tj3jp")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=370658306]
+unique_name_in_owner = true
+script = ExtResource("3_ii88y")
+max_health = 50
+metadata/_custom_type_script = "uid://dl448horawjcg"
+
+[node name="HurtBoxComponent" type="Area2D" parent="." unique_id=511243870 node_paths=PackedStringArray("health_component")]
+unique_name_in_owner = true
+collision_layer = 512
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_tysj1")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://eriepqpjv3y8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=589317933]
+shape = SubResource("CircleShape2D_dsyr7")
+debug_color = Color(0.9561221, 0.14115217, 0.40211955, 0.41960785)
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=1294122085]
+unique_name_in_owner = true
+collision_layer = 32
+collision_mask = 256
+script = ExtResource("5_jtyv1")
+metadata/_custom_type_script = "uid://dekee1m5lt1h6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=615345269]
+shape = SubResource("CircleShape2D_t7dp6")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=340506806]
+avoidance_enabled = true
+radius = 18.0
+neighbor_distance = 100.0
+time_horizon_agents = 0.5
+
+[connection signal="knockback_requested" from="HurtBoxComponent" to="." method="apply_knockback"]

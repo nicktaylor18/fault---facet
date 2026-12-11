@@ -23,7 +23,7 @@ func _ready() -> void:
 	)
 
 func _physics_process(delta: float) -> void:
-	ranged_cooldown_remaining = clampf(ranged_cooldown_remaining - delta, 0, ranged_cooldown_remaining)
+	ranged_cooldown_remaining = maxf(ranged_cooldown_remaining - delta, 0.0)
 	
 	update_movement(delta)
 	move_and_slide()

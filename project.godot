@@ -24,6 +24,11 @@ RunState="*uid://b65famdqt3tk7"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+player=""
+navigation_geometry=""
+
 [input]
 
 move_up={
