@@ -6,7 +6,6 @@ extends Node2D
 
 enum AttackState {IDLE,WINDUP,ACTIVE,RECOVERY}
 
-var is_attacking: bool = false
 var attack_state: AttackState = AttackState.IDLE
 var state_timer: float = 0.0
 

@@ -34,6 +34,7 @@ position = Vector2(24, 0)
 texture = ExtResource("3_qjkh3")
 
 [node name="AttackOrigin" type="Marker2D" parent="AimPivot" unique_id=633842075]
+unique_name_in_owner = true
 position = Vector2(24, 0)
 
 [node name="MeleeWeapon" parent="AimPivot" unique_id=1696860535 instance=ExtResource("4_g6k8r")]

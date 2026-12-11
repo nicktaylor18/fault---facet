@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 
+const CROSSBOW_BOLT: PackedScene = preload("res://combat/projectiles/crossbow_bolt.tscn")
+
 @export var move_speed: float = 180
 @export var acceleration: float = 1800
 @export var deceleration: float = 2400
@@ -8,6 +10,7 @@ extends CharacterBody2D
 @onready var aim_pivot: Node2D = %AimPivot
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var melee_weapon: MeleeWeapon = %MeleeWeapon
+@onready var attack_origin: Marker2D = %AttackOrigin
 
 func _ready() -> void:
 	health_component.initialize(
@@ -34,7 +37,7 @@ func update_movement(delta: float) -> void:
 
 
 func update_aim() -> void:
-	if melee_weapon.is_aim_locked() == true:
+	if melee_weapon.is_aim_locked():
 		return
 	var mouse_position: Vector2 = get_global_mouse_position()
 	var pivot_position: Vector2 = aim_pivot.global_position
@@ -61,3 +64,12 @@ func _on_health_changed(current_health: int, max_health: int) -> void:
 func handle_attack_input() -> void:
 	if Input.is_action_just_pressed("attack_melee"):
 		melee_weapon.try_attack(RunState.melee_damage)
+	if Input.is_action_just_pressed("attack_ranged"):
+		fire_crossbow()
+
+func fire_crossbow() -> void:
+	var bolt: CrossbowBolt = CROSSBOW_BOLT.instantiate() as CrossbowBolt
+	get_tree().current_scene.add_child(bolt)
+	bolt.global_position = attack_origin.global_position
+	var firing_direction: Vector2 = Vector2.RIGHT.rotated(attack_origin.global_rotation)
+	bolt.launch(firing_direction)
