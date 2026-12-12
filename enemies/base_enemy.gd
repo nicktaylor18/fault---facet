@@ -85,10 +85,7 @@ func apply_depth_scaling() -> void:
 	damage = roundi(damage * (1.0 + difficulty * 0.2))
 	defense += floori(difficulty * 0.5)
 
-	var size_multiplier: float = minf(
-		1.3,
-		1.0 + difficulty * 0.065
-	)
+	var size_multiplier: float = minf(1.3,1.0 + difficulty * 0.065)
 
 	sprite.scale *= size_multiplier
 	attack_range *= size_multiplier
@@ -99,10 +96,7 @@ func apply_depth_scaling() -> void:
 	scale_collision($HitboxComponent/CollisionShape2D, size_multiplier)
 
 
-func scale_collision(
-	collider: CollisionShape2D,
-	multiplier: float
-) -> void:
+func scale_collision(collider: CollisionShape2D,multiplier: float) -> void:
 	var shape := collider.shape.duplicate() as CircleShape2D
 	shape.radius *= multiplier
 	collider.shape = shape
@@ -153,11 +147,7 @@ func can_attack() -> bool:
 	if global_position.distance_to(target.global_position) > attack_range:
 		return false
 
-	var query := PhysicsRayQueryParameters2D.create(
-		global_position,
-		target.global_position,
-		obstruction_mask
-	)
+	var query := PhysicsRayQueryParameters2D.create(global_position,target.global_position,obstruction_mask)
 
 	query.hit_from_inside = true
 
@@ -176,9 +166,7 @@ func get_movement_velocity() -> Vector2:
 	if not is_instance_valid(target):
 		return Vector2.ZERO
 
-	if NavigationServer2D.map_get_iteration_id(
-		navigation_agent.get_navigation_map()
-	) == 0:
+	if NavigationServer2D.map_get_iteration_id(navigation_agent.get_navigation_map()) == 0:
 		return Vector2.ZERO
 
 	if not navigation_target_assigned or navigation_destination.distance_to(target.global_position) > 8.0:

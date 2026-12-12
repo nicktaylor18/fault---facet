@@ -1,0 +1,321 @@
+[gd_scene format=3 uid="uid://dbligic4dwrds"]
+
+[ext_resource type="Script" uid="uid://vbvjkk0oqr" path="res://world/rooms/base_room.gd" id="1_mo852"]
+[ext_resource type="PackedScene" uid="uid://d0hv6tmeiy2hx" path="res://world/rooms/doorway.tscn" id="2_xnpm8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dsyr7"]
+size = Vector2(40, 260)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7hd88"]
+size = Vector2(580, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tj3jp"]
+size = Vector2(40, 40)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_xu0jr"]
+vertices = PackedVector2Array(358, 238, 678, 190, 850, 182, 950, 182, 1030, 322, 930, 322, 582, 298, 578, 190, 870, 574, 1210, 650, 670, 650, 770, 574, 770, 474, 610, 650, 430, 566, 430, 466, 950, 82, 1210, 70, 1210, 330, 670, 70, 850, 82, 1210, 390, 1030, 422, 930, 422, 870, 474, 582, 398, 246, 462, 482, 398, 482, 298, 246, 362, 258, 238, 358, 138, 578, 90, 678, 90, 610, 70, 1250, 330, 1250, 390, 670, 690, 610, 690, 70, 650, 330, 566, 70, 390, 30, 390, 30, 330, 70, 330, 146, 362, 610, 30, 670, 30, 70, 70, 258, 138, 146, 462, 330, 466)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5, 6), PackedInt32Array(7, 1, 0), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 11, 10, 13, 14, 15), PackedInt32Array(3, 16, 17, 18, 4), PackedInt32Array(19, 17, 16, 20), PackedInt32Array(21, 9, 8, 22), PackedInt32Array(23, 22, 8, 24), PackedInt32Array(5, 23, 24, 25, 6), PackedInt32Array(25, 24, 15, 26, 27), PackedInt32Array(0, 28, 27, 26, 29, 30), PackedInt32Array(7, 0, 31, 32), PackedInt32Array(21, 22, 4, 18), PackedInt32Array(2, 1, 33, 20), PackedInt32Array(19, 20, 33, 32, 34), PackedInt32Array(18, 35, 36, 21), PackedInt32Array(0, 6, 28), PackedInt32Array(10, 37, 38, 13), PackedInt32Array(14, 13, 39, 40), PackedInt32Array(41, 42, 43, 44, 45), PackedInt32Array(34, 46, 47, 19), PackedInt32Array(48, 34, 32, 31, 49), PackedInt32Array(44, 48, 49, 30, 29, 45), PackedInt32Array(41, 45, 50, 39), PackedInt32Array(40, 39, 50, 26, 51), PackedInt32Array(15, 51, 26), PackedInt32Array(15, 24, 12)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)])
+parsed_geometry_type = 1
+parsed_collision_mask = 4278190085
+source_geometry_mode = 1
+source_geometry_group_name = &"navigation_geometry"
+agent_radius = 30.0
+
+[node name="BaseRoom" type="Node2D" unique_id=1227284005]
+script = ExtResource("1_mo852")
+
+[node name="World" type="Node2D" parent="." unique_id=896742808 groups=["navigation_geometry"]]
+
+[node name="Walls" type="Node2D" parent="World" unique_id=983646770]
+
+[node name="VertWall" type="StaticBody2D" parent="World/Walls" unique_id=661063654]
+position = Vector2(0, 40)
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="World/Walls/VertWall" unique_id=1000623157]
+position = Vector2(20, 130)
+shape = SubResource("RectangleShape2D_dsyr7")
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/VertWall" unique_id=1121077952]
+offset_right = 40.0
+offset_bottom = 260.0
+color = Color(0.72464263, 0.7246426, 0.7246426, 1)
+
+[node name="VertWall2" type="StaticBody2D" parent="World/Walls" unique_id=884140405]
+position = Vector2(0, 420)
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="World/Walls/VertWall2" unique_id=2106290421]
+position = Vector2(20, 130)
+shape = SubResource("RectangleShape2D_dsyr7")
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/VertWall2" unique_id=1181636051]
+offset_right = 40.0
+offset_bottom = 260.0
+color = Color(0.72464263, 0.7246426, 0.7246426, 1)
+
+[node name="VertWall3" type="StaticBody2D" parent="World/Walls" unique_id=1452956743]
+position = Vector2(1240, 40)
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="World/Walls/VertWall3" unique_id=1184972591]
+position = Vector2(20, 130)
+shape = SubResource("RectangleShape2D_dsyr7")
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/VertWall3" unique_id=462078200]
+offset_right = 40.0
+offset_bottom = 260.0
+color = Color(0.72464263, 0.7246426, 0.7246426, 1)
+
+[node name="VertWall4" type="StaticBody2D" parent="World/Walls" unique_id=1610575439]
+position = Vector2(1240, 420)
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="World/Walls/VertWall4" unique_id=523012454]
+position = Vector2(20, 130)
+shape = SubResource("RectangleShape2D_dsyr7")
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/VertWall4" unique_id=265936568]
+offset_right = 40.0
+offset_bottom = 260.0
+color = Color(0.72464263, 0.7246426, 0.7246426, 1)
+
+[node name="HoriWall" type="StaticBody2D" parent="World/Walls" unique_id=1960749325]
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="World/Walls/HoriWall" unique_id=38481848]
+position = Vector2(290, 20)
+shape = SubResource("RectangleShape2D_7hd88")
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/HoriWall" unique_id=1860527647]
+offset_right = 580.0
+offset_bottom = 40.0
+color = Color(0.72464263, 0.7246426, 0.7246426, 1)
+
+[node name="HoriWall2" type="StaticBody2D" parent="World/Walls" unique_id=1784938086]
+position = Vector2(700, 0)
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="World/Walls/HoriWall2" unique_id=2097955654]
+position = Vector2(290, 20)
+shape = SubResource("RectangleShape2D_7hd88")
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/HoriWall2" unique_id=1486133790]
+offset_right = 580.0
+offset_bottom = 40.0
+color = Color(0.72464263, 0.7246426, 0.7246426, 1)
+
+[node name="HoriWall3" type="StaticBody2D" parent="World/Walls" unique_id=1196470564]
+position = Vector2(0, 680)
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="World/Walls/HoriWall3" unique_id=810692152]
+position = Vector2(290, 20)
+shape = SubResource("RectangleShape2D_7hd88")
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/HoriWall3" unique_id=1452952950]
+offset_right = 580.0
+offset_bottom = 40.0
+color = Color(0.72464263, 0.7246426, 0.7246426, 1)
+
+[node name="HoriWall4" type="StaticBody2D" parent="World/Walls" unique_id=1548370400]
+position = Vector2(700, 680)
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="World/Walls/HoriWall4" unique_id=390282866]
+position = Vector2(290, 20)
+shape = SubResource("RectangleShape2D_7hd88")
+
+[node name="ColorRect" type="ColorRect" parent="World/Walls/HoriWall4" unique_id=1402136180]
+offset_right = 580.0
+offset_bottom = 40.0
+color = Color(0.72464263, 0.7246426, 0.7246426, 1)
+
+[node name="Obstacles" type="Node2D" parent="World" unique_id=961552698]
+
+[node name="Obstacle" type="StaticBody2D" parent="World/Obstacles" unique_id=1047797574]
+position = Vector2(288, 168)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Obstacles/Obstacle" unique_id=1420494550]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_tj3jp")
+
+[node name="ColorRect" type="ColorRect" parent="World/Obstacles/Obstacle" unique_id=1424806897]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+
+[node name="Obstacle2" type="StaticBody2D" parent="World/Obstacles" unique_id=872691491]
+position = Vector2(176, 392)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Obstacles/Obstacle2" unique_id=1336280394]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_tj3jp")
+
+[node name="ColorRect" type="ColorRect" parent="World/Obstacles/Obstacle2" unique_id=1293969017]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+
+[node name="Obstacle3" type="StaticBody2D" parent="World/Obstacles" unique_id=1209597073]
+position = Vector2(512, 328)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Obstacles/Obstacle3" unique_id=1982690775]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_tj3jp")
+
+[node name="ColorRect" type="ColorRect" parent="World/Obstacles/Obstacle3" unique_id=962565770]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+
+[node name="Obstacle4" type="StaticBody2D" parent="World/Obstacles" unique_id=2093070462]
+position = Vector2(880, 112)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Obstacles/Obstacle4" unique_id=708392829]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_tj3jp")
+
+[node name="ColorRect" type="ColorRect" parent="World/Obstacles/Obstacle4" unique_id=221983402]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+
+[node name="Obstacle5" type="StaticBody2D" parent="World/Obstacles" unique_id=1238167525]
+position = Vector2(800, 504)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Obstacles/Obstacle5" unique_id=677280977]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_tj3jp")
+
+[node name="ColorRect" type="ColorRect" parent="World/Obstacles/Obstacle5" unique_id=287281933]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+
+[node name="Obstacle6" type="StaticBody2D" parent="World/Obstacles" unique_id=1664939096]
+position = Vector2(960, 352)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Obstacles/Obstacle6" unique_id=1845145305]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_tj3jp")
+
+[node name="ColorRect" type="ColorRect" parent="World/Obstacles/Obstacle6" unique_id=573608787]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+
+[node name="Obstacle7" type="StaticBody2D" parent="World/Obstacles" unique_id=1823166316]
+position = Vector2(360, 496)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Obstacles/Obstacle7" unique_id=378032201]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_tj3jp")
+
+[node name="ColorRect" type="ColorRect" parent="World/Obstacles/Obstacle7" unique_id=1947977764]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+
+[node name="Obstacle8" type="StaticBody2D" parent="World/Obstacles" unique_id=1375765274]
+position = Vector2(608, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Obstacles/Obstacle8" unique_id=770159746]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_tj3jp")
+
+[node name="ColorRect" type="ColorRect" parent="World/Obstacles/Obstacle8" unique_id=1118159816]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.70796657, 0.7079665, 0.7079665, 1)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=214751386]
+navigation_polygon = SubResource("NavigationPolygon_xu0jr")
+
+[node name="Doors" type="Node2D" parent="." unique_id=1660372011]
+unique_name_in_owner = true
+
+[node name="Doorway" parent="Doors" unique_id=867548676 instance=ExtResource("2_xnpm8")]
+position = Vector2(640, 20)
+
+[node name="Doorway2" parent="Doors" unique_id=1340880065 instance=ExtResource("2_xnpm8")]
+position = Vector2(640, 700)
+direction = Vector2i(0, 1)
+
+[node name="Doorway3" parent="Doors" unique_id=1788387113 instance=ExtResource("2_xnpm8")]
+position = Vector2(1260, 360)
+rotation = 1.5707964
+direction = Vector2i(1, 0)
+
+[node name="Doorway4" parent="Doors" unique_id=1999529644 instance=ExtResource("2_xnpm8")]
+position = Vector2(20, 360)
+rotation = 1.5707964
+direction = Vector2i(-1, 0)
+
+[node name="PlayerEntryPoints" type="Node2D" parent="." unique_id=2079669916]
+unique_name_in_owner = true
+
+[node name="North" type="Marker2D" parent="PlayerEntryPoints" unique_id=1488021825]
+position = Vector2(640, 80)
+
+[node name="South" type="Marker2D" parent="PlayerEntryPoints" unique_id=1083924762]
+position = Vector2(640, 640)
+
+[node name="West" type="Marker2D" parent="PlayerEntryPoints" unique_id=1946070782]
+position = Vector2(80, 360)
+
+[node name="East" type="Marker2D" parent="PlayerEntryPoints" unique_id=773478754]
+position = Vector2(1200, 360)
+
+[node name="EnemySpawnPoints" type="Node2D" parent="." unique_id=1853289707]
+
+[node name="EnemySpawn" type="Marker2D" parent="EnemySpawnPoints" unique_id=1362817778]
+position = Vector2(140, 120)
+
+[node name="EnemySpawn2" type="Marker2D" parent="EnemySpawnPoints" unique_id=1187716824]
+position = Vector2(330, 340)
+
+[node name="EnemySpawn3" type="Marker2D" parent="EnemySpawnPoints" unique_id=343552350]
+position = Vector2(190, 540)
+
+[node name="EnemySpawn4" type="Marker2D" parent="EnemySpawnPoints" unique_id=13126320]
+position = Vector2(610, 530)
+
+[node name="EnemySpawn5" type="Marker2D" parent="EnemySpawnPoints" unique_id=447789660]
+position = Vector2(1050, 550)
+
+[node name="EnemySpawn6" type="Marker2D" parent="EnemySpawnPoints" unique_id=462260473]
+position = Vector2(760, 320)
+
+[node name="EnemySpawn7" type="Marker2D" parent="EnemySpawnPoints" unique_id=1681276015]
+position = Vector2(1090, 180)
+
+[node name="EnemySpawn8" type="Marker2D" parent="EnemySpawnPoints" unique_id=408647983]
+position = Vector2(750, 150)
+
+[node name="GeodeSpawnPoints" type="Node2D" parent="." unique_id=1058985166]
+
+[node name="GeodeSpawn" type="Marker2D" parent="GeodeSpawnPoints" unique_id=1089935644]
+position = Vector2(80, 80)
+
+[node name="GeodeSpawn2" type="Marker2D" parent="GeodeSpawnPoints" unique_id=535757493]
+position = Vector2(640, 360)
+
+[node name="GeodeSpawn3" type="Marker2D" parent="GeodeSpawnPoints" unique_id=977188795]
+position = Vector2(1040, 110)
+
+[node name="GeodeSpawn4" type="Marker2D" parent="GeodeSpawnPoints" unique_id=953331126]
+position = Vector2(1140, 590)
+
+[node name="GeodeSpawn5" type="Marker2D" parent="GeodeSpawnPoints" unique_id=1032263392]
+position = Vector2(490, 510)
+
+[node name="GeodeSpawn6" type="Marker2D" parent="GeodeSpawnPoints" unique_id=584931014]
+position = Vector2(400, 350)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=273534546]
+
+[node name="Geodes" type="Node2D" parent="." unique_id=1666233281]
+
+[node name="Pickups" type="Node2D" parent="." unique_id=918780928]

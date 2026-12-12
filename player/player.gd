@@ -88,7 +88,11 @@ func fire_crossbow() -> void:
 	if ranged_cooldown_remaining > 0:
 		return
 	var bolt: CrossbowBolt = CROSSBOW_BOLT.instantiate() as CrossbowBolt
-	get_tree().current_scene.add_child(bolt)
+	var projectile_parent: Node = get_tree().get_first_node_in_group("active_room")
+	if projectile_parent == null:
+		projectile_parent = get_tree().current_scene
+
+	projectile_parent.add_child(bolt)
 	bolt.global_position = attack_origin.global_position
 	var firing_direction: Vector2 = Vector2.RIGHT.rotated(attack_origin.global_rotation)
 	bolt.launch(firing_direction,RunState.ranged_damage)

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d0hv6tmeiy2hx"]
+
+[ext_resource type="Script" uid="uid://cypj5ek1ixqqf" path="res://world/rooms/doorway.gd" id="1_oo4g5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftunw"]
+size = Vector2(120, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xj3wv"]
+size = Vector2(120, 40)
+
+[node name="Doorway" type="Area2D" unique_id=867548676]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_oo4g5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=147121672]
+shape = SubResource("RectangleShape2D_ftunw")
+
+[node name="Blocker" type="StaticBody2D" parent="." unique_id=177164092]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker" unique_id=882381240]
+shape = SubResource("RectangleShape2D_xj3wv")
+
+[node name="ColorRect" type="ColorRect" parent="Blocker" unique_id=469767536]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -20.0
+offset_right = 60.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.72464263, 0.7246426, 0.7246426, 1)

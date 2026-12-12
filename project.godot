@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Fault & Facet"
-run/main_scene="uid://23kh6x2go0cn"
+run/main_scene="uid://rjoooe11clbf"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,8 +21,9 @@ RunState="*uid://b65famdqt3tk7"
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [global_group]
 

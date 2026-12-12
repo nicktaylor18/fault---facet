@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://rjoooe11clbf"]
+
+[ext_resource type="Script" uid="uid://c8gibou67lgi2" path="res://world/mine/mine.gd" id="1_7gvja"]
+[ext_resource type="PackedScene" uid="uid://k47bljm5fi11" path="res://player/player.tscn" id="1_ebgsv"]
+
+[node name="Mine" type="Node2D" unique_id=886731047]
+script = ExtResource("1_7gvja")
+
+[node name="Player" parent="." unique_id=1739253197 instance=ExtResource("1_ebgsv")]
+unique_name_in_owner = true
+position = Vector2(160, 210)
+move_speed = 360.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1813360745]
+position = Vector2(640, 360)
+
+[node name="RoomContainer" type="Node2D" parent="." unique_id=1791952814]
+unique_name_in_owner = true

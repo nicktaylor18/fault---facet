@@ -17,7 +17,7 @@ radius = 12.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_clqdv"]
 bg_color = Color(0.6, 0, 0, 1)
 
-[node name="Player" type="CharacterBody2D" unique_id=1739253197]
+[node name="Player" type="CharacterBody2D" unique_id=1739253197 groups=["player"]]
 collision_layer = 2
 collision_mask = 5
 motion_mode = 1
@@ -28,8 +28,6 @@ texture = ExtResource("2_yw30f")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=685551302]
 shape = SubResource("CircleShape2D_dsyr7")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1780129430]
 
 [node name="AimPivot" type="Node2D" parent="." unique_id=523550298]
 unique_name_in_owner = true
