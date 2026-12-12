@@ -1,6 +1,5 @@
 extends Node
 
-var coins: int = 0
 var max_health: int = 100
 var melee_damage: int = 10
 var ranged_damage: int = 5
@@ -12,12 +11,18 @@ var elapsed_time: float = 0.0
 var total_damage_taken: int = 0
 var run_active: bool = false
 
+signal gold_changed(amount: int)
 
+var gold: int = 0:
+	set(value):
+		gold = maxi(0, value)
+		gold_changed.emit(gold)
+		
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 
 func reset_run() -> void:
-	coins = 0
+	gold = 0
 	max_health = 100
 	melee_damage = 10
 	ranged_damage = 5

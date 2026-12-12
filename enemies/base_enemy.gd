@@ -3,6 +3,12 @@ extends CharacterBody2D
 
 enum EnemyState { CHASE, WINDUP, RECOVERY }
 
+const GOLD_PICKUP: PackedScene = preload(
+	"res://pickups/gold_pickup.tscn"
+)
+
+@export var gold_reward: int = 1
+
 @export_group("Stats")
 @export var max_health: int = 20
 @export var defense: int = 0
@@ -204,4 +210,18 @@ func apply_knockback(force: Vector2) -> void:
 
 
 func on_died() -> void:
+	drop_gold()
 	queue_free()
+
+
+func drop_gold() -> void:
+	if gold_reward <= 0:
+		return
+
+	var gold := GOLD_PICKUP.instantiate() as GoldPickup
+	gold.amount = gold_reward
+
+	var container := get_parent() as Node2D
+	gold.position = container.to_local(global_position)
+
+	container.add_child.call_deferred(gold)

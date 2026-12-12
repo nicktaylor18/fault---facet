@@ -2,4 +2,5 @@ extends Node2D
 
 
 func _ready() -> void:
-	RunState.start_run()
+	if not RunState.run_active:
+		RunState.start_run()

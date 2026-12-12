@@ -12,6 +12,9 @@ const CROSSBOW_BOLT: PackedScene = preload("res://combat/projectiles/crossbow_bo
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var melee_weapon: MeleeWeapon = %MeleeWeapon
 @onready var attack_origin: Marker2D = %AttackOrigin
+@onready var health_bar: ProgressBar = %HealthBar
+@onready var health_label: Label = %HealthLabel
+@onready var gold_label: Label = %GoldLabel
 
 var ranged_cooldown_remaining: float = 0.0
 
@@ -21,6 +24,10 @@ func _ready() -> void:
 		RunState.max_health,
 		RunState.defense
 	)
+	
+	RunState.gold_changed.connect(_on_gold_changed)
+	_on_gold_changed(RunState.gold)
+
 
 func _physics_process(delta: float) -> void:
 	ranged_cooldown_remaining = maxf(ranged_cooldown_remaining - delta, 0.0)
@@ -60,11 +67,15 @@ func _on_damage_taken(damage: int) -> void:
 
 
 func _on_died() -> void:
-	print("You died")
+	set_physics_process(false)
+	velocity = Vector2.ZERO
+	get_tree().call_deferred("reload_current_scene")
 
 
 func _on_health_changed(current_health: int, max_health: int) -> void:
-	print("Health: ", current_health, " / ", max_health)
+	health_bar.max_value = max_health
+	health_bar.value = current_health
+	health_label.text = "%d / %d" % [current_health, max_health]
 
 
 func handle_attack_input() -> void:
@@ -82,3 +93,6 @@ func fire_crossbow() -> void:
 	var firing_direction: Vector2 = Vector2.RIGHT.rotated(attack_origin.global_rotation)
 	bolt.launch(firing_direction,RunState.ranged_damage)
 	ranged_cooldown_remaining = ranged_cooldown
+
+func _on_gold_changed(amount: int) -> void:
+	gold_label.text = "%d" % amount
