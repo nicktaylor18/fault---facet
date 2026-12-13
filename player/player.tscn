@@ -106,6 +106,10 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "0"
 
+[node name="RoomLabel" type="Label" parent="HUD/MarginContainer/VBoxContainer" unique_id=1969588725]
+unique_name_in_owner = true
+layout_mode = 2
+
 [connection signal="damage_taken" from="HealthComponent" to="." method="_on_damage_taken"]
 [connection signal="died" from="HealthComponent" to="." method="_on_died"]
 [connection signal="health_changed" from="HealthComponent" to="." method="_on_health_changed"]

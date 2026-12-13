@@ -17,10 +17,20 @@ func _ready() -> void:
 
 func set_open(value: bool) -> void:
 	is_open = value
-	blocker_shape.disabled = is_open
-	blocker.visible = not is_open
+	$Blocker/CollisionShape2D.disabled = is_open
+	$Blocker.visible = not is_open
 
 
 func on_body_entered(body: Node2D) -> void:
-	if is_open and body.is_in_group("player"):
-		exit_requested.emit(direction)
+	if not is_open or not body.is_in_group("player"):
+		return
+
+	var local_position: Vector2 = to_local(body.global_position)
+
+	if absf(local_position.x) > 80.0:
+		return
+
+	if absf(local_position.y) > 40.0:
+		return
+
+	exit_requested.emit(direction)

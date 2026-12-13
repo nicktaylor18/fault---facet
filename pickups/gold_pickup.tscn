@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ipi1v1y3e7ba" path="res://assets/pickups/Gold Piece.png" id="2_7kmx5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iself"]
-radius = 8.0
+radius = 12.0
 
 [node name="GoldPickup" type="Area2D" unique_id=366758020]
 collision_layer = 64

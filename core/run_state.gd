@@ -11,6 +11,9 @@ var elapsed_time: float = 0.0
 var total_damage_taken: int = 0
 var run_active: bool = false
 
+var room_grid: Array[Vector2i] = []
+var room_data: Dictionary = {}
+
 signal gold_changed(amount: int)
 
 var gold: int = 0:
@@ -33,7 +36,9 @@ func reset_run() -> void:
 	elapsed_time= 0.0
 	total_damage_taken = 0
 	run_active = false
-
+	
+	room_grid.clear()
+	room_data.clear()
 
 func start_run() -> void:
 	reset_run()
