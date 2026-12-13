@@ -168,14 +168,14 @@ func generate_geodes(data: RoomData) -> void:
 	var markers := $GeodeSpawnPoints.get_children()
 	markers.shuffle()
 
-	var geode_count: int = mini(markers.size(), randi_range(2, 4))
+	var geode_count: int = mini(markers.size(), randi_range(0, 1))
 
 	for i in range(geode_count):
 		var marker := markers[i] as Marker2D
 
 		data.geode_spawns.append({
 			"position": $Geodes.to_local(marker.global_position),
-			"max_health": randi_range(8, 16)
+		"max_health": randi_range(250, 500)
 		})
 
 		data.geode_states[i] = {

@@ -300,7 +300,7 @@ position = Vector2(750, 150)
 position = Vector2(80, 80)
 
 [node name="GeodeSpawn2" type="Marker2D" parent="GeodeSpawnPoints" unique_id=535757493]
-position = Vector2(640, 360)
+position = Vector2(700, 450)
 
 [node name="GeodeSpawn3" type="Marker2D" parent="GeodeSpawnPoints" unique_id=977188795]
 position = Vector2(1040, 110)
