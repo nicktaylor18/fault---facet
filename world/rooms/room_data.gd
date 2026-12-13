@@ -1,18 +1,20 @@
 class_name RoomData
 extends RefCounted
 
-# Original encounter
+# Enemies
 var encounter_generated: bool = false
 var enemy_spawns: Array[Dictionary] = []
-
-# Persistent enemy state
 var has_enemy_snapshot: bool = false
 var enemy_states: Dictionary = {}
 
-# Persistent pickups
+# Pickups
 var gold_drops: Dictionary = {}
 var next_gold_id: int = 0
 
+# Geodes
+var geodes_generated: bool = false
+var geode_spawns: Array[Dictionary] = []
+var geode_states: Dictionary = {}
 
 func reset_enemies() -> void:
 	has_enemy_snapshot = false

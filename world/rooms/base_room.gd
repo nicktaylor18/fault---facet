@@ -1,17 +1,10 @@
 class_name BaseRoom
 extends Node2D
 
-const CHASER_SCENE: PackedScene = preload(
-	"res://enemies/archetypes/chaser.tscn"
-)
-
-const BRUTE_SCENE: PackedScene = preload(
-	"res://enemies/archetypes/brute.tscn"
-)
-
-const GOLD_SCENE: PackedScene = preload(
-	"res://pickups/gold_pickup.tscn"
-)
+const CHASER_SCENE: PackedScene = preload("res://enemies/archetypes/chaser.tscn")
+const BRUTE_SCENE: PackedScene = preload("res://enemies/archetypes/brute.tscn")
+const GOLD_SCENE: PackedScene = preload("res://pickups/gold_pickup.tscn")
+const GEODE_SCENE: PackedScene = preload("res://geodes/geode.tscn")
 
 var persistent_data: RoomData
 
@@ -167,3 +160,82 @@ func populate_gold() -> void:
 
 func on_gold_collected(id: int) -> void:
 	persistent_data.gold_drops.erase(id)
+
+
+func generate_geodes(data: RoomData) -> void:
+	data.geodes_generated = true
+
+	var markers := $GeodeSpawnPoints.get_children()
+	markers.shuffle()
+
+	var geode_count: int = mini(markers.size(), randi_range(2, 4))
+
+	for i in range(geode_count):
+		var marker := markers[i] as Marker2D
+
+		data.geode_spawns.append({
+			"position": $Geodes.to_local(marker.global_position),
+			"max_health": randi_range(8, 16)
+		})
+
+		data.geode_states[i] = {
+			"broken": false,
+			"health": data.geode_spawns[i]["max_health"]
+		}
+
+func populate_geodes(data: RoomData) -> void:
+	persistent_data = data
+
+	if not data.geodes_generated:
+		generate_geodes(data)
+
+	for i in range(data.geode_spawns.size()):
+		if not data.geode_states.has(i):
+			continue
+
+		var geode_state: Dictionary = data.geode_states[i]
+
+		if geode_state["broken"]:
+			continue
+
+		var spawn: Dictionary = data.geode_spawns[i]
+		var geode := GEODE_SCENE.instantiate() as Geode
+
+		geode.spawn_index = i
+		geode.position = spawn["position"]
+		geode.max_health = spawn["max_health"]
+		geode.broken.connect(_on_geode_broken)
+
+		$Geodes.add_child(geode)
+		geode.restore_health(geode_state["health"])
+
+func save_geode_state() -> void:
+	if persistent_data == null:
+		return
+
+	for child in $Geodes.get_children():
+		var geode := child as Geode
+
+		if geode == null:
+			continue
+
+		if geode.is_queued_for_deletion():
+			continue
+
+		persistent_data.geode_states[geode.spawn_index] = {
+			"broken": false,
+			"health": geode.health_component.current_health
+		}
+
+func _on_geode_broken(spawn_index: int, _world_position: Vector2) -> void:
+	if persistent_data == null:
+		return
+
+	persistent_data.geode_states[spawn_index] = {
+		"broken": true,
+		"health": 0
+	}
+
+func save_room_state() -> void:
+	save_enemy_state()
+	save_geode_state()

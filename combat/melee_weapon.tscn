@@ -8,11 +8,10 @@ script = ExtResource("1_0metd")
 
 [node name="HitboxComponent" type="Area2D" parent="." unique_id=450181387]
 unique_name_in_owner = true
-collision_layer = 16
+collision_layer = 24
 collision_mask = 512
 monitorable = false
 script = ExtResource("1_m32ca")
-always_active = false
 knockback_strength = 200.0
 metadata/_custom_type_script = "uid://dekee1m5lt1h6"
 

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://by6l25p644uiq"]
+
+[ext_resource type="Texture2D" uid="uid://tgdab6kifgy8" path="res://assets/gemstones/Pixel-Art Geode Shatter Animation.png" id="1_va3oa"]
+[ext_resource type="Script" uid="uid://dl448horawjcg" path="res://components/health_component.gd" id="2_fx76x"]
+[ext_resource type="Script" uid="uid://eriepqpjv3y8" path="res://components/hurt_box.gd" id="3_gkxfd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8oyqt"]
+atlas = ExtResource("1_va3oa")
+region = Rect2(95, 34, 312, 298)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0cliq"]
+radius = 185.16
+
+[node name="Geode" type="Node2D" unique_id=464841461]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=439689671]
+texture = SubResource("AtlasTexture_8oyqt")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1063828649]
+script = ExtResource("2_fx76x")
+metadata/_custom_type_script = "uid://dl448horawjcg"
+
+[node name="HurtBoxComponent" type="Area2D" parent="." unique_id=1585836270 node_paths=PackedStringArray("health_component")]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3_gkxfd")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://eriepqpjv3y8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxComponent" unique_id=261886377]
+shape = SubResource("CircleShape2D_0cliq")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1255446979]
+offset_right = 4.0
+offset_bottom = 27.0

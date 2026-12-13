@@ -112,6 +112,7 @@ func load_room(coordinates: Vector2i, entry_direction: Vector2i) -> void:
 
 	active_room.populate_enemies(get_room_data(coordinates), RunState.current_floor, coordinates == Vector2i.ZERO)
 	active_room.populate_gold()
+	active_room.populate_geodes(get_room_data(coordinates))
 
 	configure_stairs()
 	update_debug_hud(entry_direction)
@@ -124,9 +125,8 @@ func unload_room() -> void:
 	if not is_instance_valid(active_room):
 		return
 
-	active_room.save_enemy_state()
+	active_room.save_room_state()
 	active_room.hide()
-
 	room_container.remove_child(active_room)
 	active_room.queue_free()
 	active_room = null
