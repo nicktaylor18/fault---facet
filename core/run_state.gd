@@ -13,6 +13,7 @@ var run_active: bool = false
 
 var room_grid: Array[Vector2i] = []
 var room_data: Dictionary = {}
+var floors: Dictionary = {}
 
 signal gold_changed(amount: int)
 
@@ -39,6 +40,7 @@ func reset_run() -> void:
 	
 	room_grid.clear()
 	room_data.clear()
+	floors.clear()
 
 func start_run() -> void:
 	reset_run()
@@ -52,3 +54,16 @@ func end_run() -> void:
 func _process(delta: float) -> void:
 	if run_active:
 		elapsed_time += delta
+
+func reset_enemy_states() -> void:
+	for floor in floors.values():
+		for data in floor.rooms.values():
+			data.reset_enemies()
+
+func get_floor_data(depth: int) -> FloorData:
+	if not floors.has(depth):
+		floors[depth] = FloorData.new()
+
+	return floors[depth] as FloorData
+	
+	

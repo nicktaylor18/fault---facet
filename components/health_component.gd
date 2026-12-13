@@ -50,3 +50,7 @@ func heal(amount: int) -> void:
 
 func is_dead() -> bool:
 	return current_health <= 0
+
+func restore_health(saved_health: int) -> void:
+	current_health = clampi(saved_health, 1, max_health)
+	health_changed.emit(current_health, max_health)

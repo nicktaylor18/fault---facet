@@ -69,6 +69,10 @@ func _on_damage_taken(damage: int) -> void:
 func _on_died() -> void:
 	set_physics_process(false)
 	velocity = Vector2.ZERO
+
+	RunState.reset_enemy_states()
+	RunState.current_floor = 1
+
 	get_tree().call_deferred("reload_current_scene")
 
 

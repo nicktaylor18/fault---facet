@@ -33,6 +33,7 @@ const GOLD_PICKUP: PackedScene = preload(
 @onready var hitbox_component: HitboxComponent = $HitboxComponent
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var health_bar: ProgressBar = $HealthBar
 
 var current_state: EnemyState = EnemyState.CHASE
 var state_timer: float = 0.0
@@ -44,6 +45,7 @@ var navigation_target_assigned: bool = false
 var knockback_velocity: Vector2 = Vector2.ZERO
 var target: Node2D
 
+signal gold_drop_requested(amount: int, world_position: Vector2)
 
 func _ready() -> void:
 	apply_depth_scaling()
@@ -63,7 +65,11 @@ func _ready() -> void:
 
 	normal_color = sprite.self_modulate
 
+	setup_health_bar()
 
+	health_component.health_changed.connect(on_health_changed)
+
+	on_health_changed(health_component.current_health,health_component.max_health)
 func _physics_process(delta: float) -> void:
 	update_state(delta)
 
@@ -205,7 +211,11 @@ func on_died() -> void:
 func drop_gold() -> void:
 	if gold_reward <= 0:
 		return
-
+		
+	if not gold_drop_requested.get_connections().is_empty():
+		gold_drop_requested.emit(gold_reward, global_position)
+		return
+		
 	var gold := GOLD_PICKUP.instantiate() as GoldPickup
 	gold.amount = gold_reward
 
@@ -213,3 +223,21 @@ func drop_gold() -> void:
 	gold.position = container.to_local(global_position)
 
 	container.add_child.call_deferred(gold)
+
+func setup_health_bar() -> void:
+	var sprite_top: float = (
+		sprite.position.y
+		+ sprite.get_rect().position.y * sprite.scale.y
+	)
+
+	health_bar.size.x = 32.0 * sprite.scale.x
+
+	health_bar.position = Vector2(
+		-health_bar.size.x / 2.0,
+		sprite_top - health_bar.size.y - 5.0
+	)
+
+
+func on_health_changed(current_health: int,max_health: int) -> void:
+	health_bar.max_value = max_health
+	health_bar.value = current_health

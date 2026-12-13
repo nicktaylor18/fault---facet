@@ -15,6 +15,9 @@ radius = 20.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_t7dp6"]
 radius = 32.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boad6"]
+bg_color = Color(0.6, 0, 0, 1)
+
 [node name="BaseEnemy" type="CharacterBody2D" unique_id=903422661]
 collision_layer = 4
 collision_mask = 15
@@ -62,5 +65,24 @@ avoidance_enabled = true
 radius = 18.0
 neighbor_distance = 100.0
 time_horizon_agents = 0.5
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1134779263]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 5)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -51.0
+offset_right = 16.0
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_boad6")
+value = 50.0
+show_percentage = false
 
 [connection signal="knockback_requested" from="HurtBoxComponent" to="." method="apply_knockback"]

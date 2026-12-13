@@ -319,3 +319,10 @@ position = Vector2(400, 350)
 [node name="Geodes" type="Node2D" parent="." unique_id=1666233281]
 
 [node name="Pickups" type="Node2D" parent="." unique_id=918780928]
+
+[node name="Stairs" type="Marker2D" parent="." unique_id=1677530912]
+position = Vector2(640, 360)
+
+[node name="StairLabel" type="Label" parent="Stairs" unique_id=357784728]
+offset_right = 40.0
+offset_bottom = 23.0

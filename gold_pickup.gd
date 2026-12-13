@@ -5,6 +5,7 @@ extends Area2D
 
 var collected: bool = false
 
+signal picked_up
 
 func _ready() -> void:
 	body_entered.connect(on_body_entered)
@@ -19,4 +20,5 @@ func on_body_entered(body: Node2D) -> void:
 
 	collected = true
 	RunState.gold += amount
+	picked_up.emit()
 	queue_free()
